@@ -1,0 +1,24 @@
+name: Import park.html
+on:
+  push:
+    paths:
+      - '.github/workflows/import-park.yml'
+permissions:
+  contents: write
+jobs:
+  import-park:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify park.html
+        run: |
+          curl -fsSL --retry 3 -X POST "https://temp.sh/aSRJt/park.html" -o park.html
+          echo "310c1c5d2055466416c4b5718c74858a9393fdc377318f2fe2de411cd84f5e7e  park.html" | sha256sum -c -
+          wc -c park.html
+      - name: Commit park.html
+        run: |
+          git config user.name "antony-bluedev"
+          git config user.email "blueinc.hq@gmail.com"
+          git add park.html
+          git commit -m "Add Blue Animations Dino Park single-file page"
+          git push
